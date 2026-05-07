@@ -23,6 +23,11 @@ const PORT = parseInt(process.env.PORT || "3000", 10);
 // ==========================================
 // 📤 API Fallback Endpoint
 // ==========================================
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+    next();
+});
 app.get("/api/sensors", (req: Request, res: Response) => {
     if (!latestData) {
         res.status(404).json({ error: "No data yet" });
